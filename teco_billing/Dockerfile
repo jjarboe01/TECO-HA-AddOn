@@ -12,7 +12,10 @@ WORKDIR /app
 
 # Python deps, then the matching Chromium + its OS libraries
 COPY app/requirements.txt ./
-RUN pip install --no-cache-dir -r requirements.txt \
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libatomic1 \
+    && rm -rf /var/lib/apt/lists/* \
+    && pip install --no-cache-dir -r requirements.txt \
     && playwright install --with-deps chromium
 
 # app code (vendored from sidecar/ via ./sync.sh)
